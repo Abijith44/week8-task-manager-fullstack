@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  # 1. The Database Container
+  postgres:
+    image: postgres:15-alpine
+    container_name: task_db
+    environment:
+      POSTGRES_DB: task_management
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password # IMPORTANT: Change this to match the password in your application.properties!
+    ports:
+      - "5432:5432"
+
+  # 2. The Spring Boot Backend Container
+  backend:
+    build: ./backend
+    container_name: task_backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    environment:
+      # This overrides your application.properties to point to the Docker database container instead of localhost
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/task_management
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=password
+
+  # 3. The React Frontend Container
+  frontend:
+    build: ./frontend
+    container_name: task_frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend

@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Your custom Glassmorphism styles below */
+@layer base {
+  body {
+    @apply bg-[#0f172a] text-white antialiased;
+  }
+}

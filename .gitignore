@@ -1,0 +1,14 @@
+# Node/React
+node_modules/
+dist/
+.env
+
+# Spring Boot/Java
+target/
+*.jar
+.mvn/
+
+# IDEs
+.vscode/
+.idea/
+*.iml
